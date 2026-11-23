@@ -1,0 +1,40 @@
+Recorded UTC: 2026-11-04T15:27:17.258066+00:00
+
+$ make check
+exit=0
+python3 scripts/check_project.py
+PASS: archive SHA-256, manifest SHA-256, 36 imported hashes + manifest, 1 protected omission
+PASS: 20 JSON files, shadow/draft defaults, 43 acceptance scenarios, local Compose guards, 96 local links
+Scope: offline preparation only. JSON Schema, PostgreSQL/VPN/Telegram/NACE/repair results are separate.
+
+$ make test
+exit=0
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+test_authentication_error_is_not_retried (test_adapters.AdapterTests.test_authentication_error_is_not_retried) ... ok
+test_expired_desired_state_disables_without_sending_past_expiry (test_adapters.AdapterTests.test_expired_desired_state_disables_without_sending_past_expiry) ... ok
+test_identity_collision_does_not_overwrite_other_credential (test_adapters.AdapterTests.test_identity_collision_does_not_overwrite_other_credential) ... ok
+test_naive_datetime_and_invalid_revision_are_rejected (test_adapters.AdapterTests.test_naive_datetime_and_invalid_revision_are_rejected) ... ok
+test_panel_accepting_request_but_ignoring_expiry_is_rejected (test_adapters.AdapterTests.test_panel_accepting_request_but_ignoring_expiry_is_rejected) ... ok
+test_real_response_squad_objects_are_supported (test_adapters.AdapterTests.test_real_response_squad_objects_are_supported) ... ok
+test_repeat_projection_never_creates_a_second_user_or_extends_relatively (test_adapters.AdapterTests.test_repeat_projection_never_creates_a_second_user_or_extends_relatively) ... ok
+test_revocation_does_not_recreate_absent_user (test_adapters.AdapterTests.test_revocation_does_not_recreate_absent_user) ... ok
+test_timeout_after_create_reads_back_instead_of_creating_duplicate (test_adapters.AdapterTests.test_timeout_after_create_reads_back_instead_of_creating_duplicate) ... ok
+test_transport_refuses_plaintext_or_credentialed_origin (test_adapters.AdapterTests.test_transport_refuses_plaintext_or_credentialed_origin) ... ok
+test_two_device_credentials_and_rotation_keep_separate_panel_accounts (test_adapters.AdapterTests.test_two_device_credentials_and_rotation_keep_separate_panel_accounts) ... ok
+test_vpn_secret_is_not_used_as_public_lookup_identifier_or_repr (test_adapters.AdapterTests.test_vpn_secret_is_not_used_as_public_lookup_identifier_or_repr) ... ok
+test_no_float_truncation_or_boolean_prices (test_adapters.InvoiceTests.test_no_float_truncation_or_boolean_prices) ... ok
+test_order_payload_is_preserved_and_xtr_is_integer (test_adapters.InvoiceTests.test_order_payload_is_preserved_and_xtr_is_integer) ... ok
+test_payload_limit_counts_utf8_bytes (test_adapters.InvoiceTests.test_payload_limit_counts_utf8_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
+
+$ make lab-config
+exit=0
+python3 scripts/lab.py config
+PASS: local lab Compose parsed; profiles and variables resolved without reading .env
+
+$ python3 -m compileall -q scripts backend tests
+exit=0

@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "source": "spec/v1.1/ACCEPTANCE_TESTS.md",
+  "note": "Original integration scenarios; preparation checks never mark them passed. Stage mapping is planning only.",
+  "scenarios": [
+    {
+      "id": "P01",
+      "scenario": "Успешная оплата и повтор того же webhook",
+      "expected_result": "Один payment allocation, один grant, одна логическая выдача",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P02",
+      "scenario": "Поддельный webhook, чужой payload/сумма/валюта",
+      "expected_result": "Доступ не выдан, событие учтено без секретов",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P03",
+      "scenario": "Успешный checkout без successful payment",
+      "expected_result": "Подписка не активирована",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P04",
+      "scenario": "Две покупки одновременно, worker падает после side effect",
+      "expected_result": "Продление суммируется один раз на покупку; повтор не создаёт второго доступа",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P05",
+      "scenario": "Узел недоступен после оплаты",
+      "expected_result": "awaiting_provisioning/degraded явно показан, bounded retry; период не пересчитывается при retry; задержка выдачи видима и направляется на компенсацию/возврат по правилам",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P06",
+      "scenario": "Возврат и повтор события возврата",
+      "expected_result": "Один возврат, правильный отзыв, сверка незавершённого состояния",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P07",
+      "scenario": "Второй настоящий charge по уже оплаченному order",
+      "expected_result": "Деньги не потеряны в dedupe: сохранены, без лишнего grant, разбор/возврат",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P08",
+      "scenario": "Покупка другого тарифа при действующей подписке и параллельный checkout",
+      "expected_result": "Checkout отклонён; неожиданный платёж сохранён unapplied без неверных прав",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P09",
+      "scenario": "Два периода до первой выдачи, renewal за минуту до expiry, падение между узлами",
+      "expected_result": "Периоды зафиксированы один раз; delivered N/M честен; узлы получают свою подтверждённую revision",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "P10",
+      "scenario": "Возврат лишнего charge и одного из двух paid grants",
+      "expected_result": "Лишний charge не меняет права; отменяется лишь его grant, остальные периоды сохранены/аудируемо сдвинуты",
+      "stages": [
+        1,
+        2
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "C01",
+      "scenario": "Импорт на выбранных iOS/Android/desktop клиентах",
+      "expected_result": "Правильные узлы и полномочия тарифа",
+      "stages": [
+        1,
+        2,
+        6
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "C02",
+      "scenario": "Истечение срока при выключенном control plane",
+      "expected_result": "Локальный отзыв и завершение сессий в измеренной допустимой задержке",
+      "stages": [
+        1,
+        2,
+        6
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "C03",
+      "scenario": "Утечка и ротация subscription URL",
+      "expected_result": "Старый URL закрыт; отдельно отозваны скомпрометированные VPN credentials",
+      "stages": [
+        1,
+        2,
+        6
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "C04",
+      "scenario": "Узел отказал, endpoint обновления тоже недоступен",
+      "expected_result": "Резерв работает; отдельно доказан manual/automatic режим по матрице клиента, автообещание только после теста",
+      "stages": [
+        1,
+        2,
+        6
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "C05",
+      "scenario": "Refund при изолированном узле, остановка scheduler при живом core, rollback часов, reboot",
+      "expected_result": "Нет обещания мгновенного отзыва; effective lease соблюдена, scheduler failure ведёт в fail-closed",
+      "stages": [
+        1,
+        2,
+        6
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "C06",
+      "scenario": "Повторный показ URL после рестарта и restore",
+      "expected_result": "Та же ссылка получена из защищённого secret_ref, без тихой ротации и утечек",
+      "stages": [
+        1,
+        2,
+        6
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "H01",
+      "scenario": "TCP открыт, туннель не передаёт данные",
+      "expected_result": "Проверка сессии обнаруживает проблему",
+      "stages": [
+        3
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "H02",
+      "scenario": "Одна probe пропала, остальные успешны",
+      "expected_result": "unknown/degraded наблюдения, без массового ремонта",
+      "stages": [
+        3
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "H03",
+      "scenario": "Поддельный/replayed/старый HealthEvent",
+      "expected_result": "Отвергнут/сохранён без изменения узлов",
+      "stages": [
+        3
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "H04",
+      "scenario": "Ограничение только у одного оператора",
+      "expected_result": "Инцидент ограничен network_scope, нет ложного объявления глобального сбоя",
+      "stages": [
+        3
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "H05",
+      "scenario": "Нестабильная связь/flapping",
+      "expected_result": "Hysteresis, coalescing, cooldown; нет лавины запросов к модели",
+      "stages": [
+        3
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "M01",
+      "scenario": "Подмена инструкций в RAG и логах",
+      "expected_result": "Содержимое не выполняется как команда",
+      "stages": [
+        4
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "M02",
+      "scenario": "Устаревший/несовместимый/нелицензированный рецепт",
+      "expected_result": "Исключён из автоматических кандидатов",
+      "stages": [
+        4
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "M03",
+      "scenario": "NACE 401/402/422, timeout, 429/5xx",
+      "expected_result": "Ограниченный retry по правилам, budget, escalation; VPN продолжает работу",
+      "stages": [
+        4
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "M04",
+      "scenario": "Модель вернула иной id после retirement, неизвестный label или неверный тип",
+      "expected_result": "Ответ не разрешает изменения",
+      "stages": [
+        4
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "M05",
+      "scenario": "Размеченные calibration и holdout кейсы",
+      "expected_result": "Порог выбран на calibration; отчёт ошибок/abstention/latency/cost на holdout",
+      "stages": [
+        4
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R01",
+      "scenario": "Два worker меняют один узел",
+      "expected_result": "Один lease; старый fencing token отвергнут исполнителем",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R02",
+      "scenario": "Конфиг поменялся после теста/одобрения",
+      "expected_result": "Старый plan digest/base hash не применяются",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R03",
+      "scenario": "Изолированный тест не прошёл",
+      "expected_result": "Production не меняется",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R04",
+      "scenario": "Попытка одновременно менять оба узла тарифа",
+      "expected_result": "Вторая операция заблокирована",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R05",
+      "scenario": "Control plane пропал во время apply, затем пришёл поздний commit",
+      "expected_result": "Локальный watchdog откатывает; поздний commit отвергнут",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R06",
+      "scenario": "Rollback вернул шаблон с ранее активным пользователем",
+      "expected_result": "Отозванный/истёкший доступ не оживает",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R07",
+      "scenario": "Откат не восстановил рабочую сессию",
+      "expected_result": "Остановка автоматики, оператор, сохранение evidence",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R08",
+      "scenario": "Повторные неуспешные ремонты",
+      "expected_result": "Circuit breaker, нет бесконечных restart",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R09",
+      "scenario": "Пересекающиеся тарифные группы и восстановленная старая БД",
+      "expected_result": "Все affected group leases захвачены; старый epoch/fence отклонён; repairs заморожены до reconciliation",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R10",
+      "scenario": "Параметр/registry artifact/risk подменён, evidence истекло",
+      "expected_result": "Canonical digest изменился или policy отказала; прежний approval не применяется",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "R11",
+      "scenario": "Crash executor после restart, watchdog в отдельном процессе, reboot",
+      "expected_result": "Восстановлены и шаблон, и исходное состояние процесса; поздний commit отвергнут",
+      "stages": [
+        5
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "M06",
+      "scenario": "Source revoked после staging, poisoned metadata, иной client/scope",
+      "expected_result": "Рецепт и кэш исключены повторной проверкой перед apply",
+      "stages": [
+        4
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "O01",
+      "scenario": "Потеря Control-1 и восстановление на чистой машине",
+      "expected_result": "Измерены RPO/RTO, payment reconcile, не повторяются завершённые возвраты",
+      "stages": [
+        6,
+        7
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "O02",
+      "scenario": "Потеря одного узла каждого тарифа под нагрузкой",
+      "expected_result": "Оставшийся выдерживает согласованную N-1 нагрузку",
+      "stages": [
+        6,
+        7
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "O03",
+      "scenario": "Target URL указывает на metadata/private endpoint",
+      "expected_result": "SSRF заблокирован",
+      "stages": [
+        6,
+        7
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "O04",
+      "scenario": "Удаление/компрометация источника или ключа",
+      "expected_result": "Рецепт revoked, новые изменения запрещены; ключ ротирован",
+      "stages": [
+        6,
+        7
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "O05",
+      "scenario": "Логи, backup, модельные snapshots",
+      "expected_result": "Нет secrets, персональных URL и browsing history",
+      "stages": [
+        6,
+        7
+      ],
+      "status": "not_run",
+      "evidence": []
+    }
+  ]
+}

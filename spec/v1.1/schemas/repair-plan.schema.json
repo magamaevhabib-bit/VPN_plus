@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RepairPlan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "canonicalization": {
+      "const": "vpn-json-v1"
+    },
+    "operation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "incident_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "node_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "availability_groups": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "vpn",
+          "vpn_plus"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "runbook_id": {
+      "type": "string"
+    },
+    "runbook_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "runbook_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "base_config_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "registry_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "enum": [
+        "restart_known_service",
+        "apply_known_template"
+      ]
+    },
+    "risk_class": {
+      "enum": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "evidence_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "evidence_expires_at": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "plan_expires_at": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rollback_deadline": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rollback_handler_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rollback_artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "precheck_registry_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "postcheck_registry_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "model_response_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "restart_known_service"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "service_registry_id"
+            ],
+            "properties": {
+              "service_registry_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]{1,64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "apply_known_template"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "risk_class": {
+            "enum": [
+              "R2",
+              "R3"
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "template_registry_id"
+            ],
+            "properties": {
+              "template_registry_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]{1,64}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "required": [
+    "schema_version",
+    "canonicalization",
+    "operation_id",
+    "incident_id",
+    "node_id",
+    "availability_groups",
+    "runbook_id",
+    "runbook_version",
+    "runbook_sha256",
+    "base_config_hash",
+    "artifact_sha256",
+    "registry_version",
+    "operation",
+    "risk_class",
+    "parameters",
+    "evidence_sha256",
+    "evidence_expires_at",
+    "plan_expires_at",
+    "rollback_deadline",
+    "rollback_handler_id",
+    "rollback_artifact_sha256",
+    "precheck_registry_ids",
+    "postcheck_registry_ids",
+    "policy_version",
+    "decision_id",
+    "model_response_sha256"
+  ]
+}

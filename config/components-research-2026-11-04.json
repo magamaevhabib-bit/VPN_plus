@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-04",
+  "timestamp_captured_utc": "2026-11-04T13:59:03Z",
+  "purpose": "Candidate selection for the VPN+ architecture; no component adopted or deployed.",
+  "methods": [
+    "Connected GitHub repository search",
+    "GitHub REST repository and release metadata",
+    "Pinned-version LICENSE files",
+    "Selected README, Compose, dependency and payment/API source files"
+  ],
+  "search_note": "searxng_local was not exposed in this session. Used the GitHub connector for this GitHub-specific search. Known primary documentation URLs were opened directly.",
+  "boundaries": {
+    "production_tested": false,
+    "dependencies_installed": false,
+    "source_code_imported": false,
+    "architecture_changed": false,
+    "license_dependency_tree_audited": false
+  },
+  "caveats": [
+    "Stars/forks are time-specific popularity indicators, not production customer counts.",
+    "pushed_at is a repository activity timestamp, not a human-maintenance or last-release guarantee.",
+    "open_issues_count includes pull requests and must not be interpreted as a bug count.",
+    "GitHub latest-release endpoint returned 404 for pgvector; inspected existing v0.8.7 tag instead, without asserting it is the latest tag.",
+    "Remnawave panel stars refer to its distribution/meta repository; backend, frontend and node metrics are recorded separately.",
+    "Remnawave and Marzban license headers differ from the standard AGPL header. Body from Preamble onward matched the SPDX text after whitespace normalization and https/http normalization; this is a textual comparison, not a legal determination.",
+    "Bedolaga v5.2.0 LICENSE contains MIT plus Commons Clause, despite MIT badges/README wording.",
+    "No runtime compatibility between Remnashop v0.8.2 and Remnawave 3.4.8 has been demonstrated."
+  ],
+  "licensing_reference": {
+    "agpl_comparison_url": "https://github.com/spdx/license-list-data/blob/main/text/AGPL-3.0-only.txt",
+    "agpl_comparison_git_blob_sha": "0c97efd25b5974b974ed9a8a18207bc4f55bb338",
+    "mpl_faq": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/"
+  },
+  "repositories": [
+    {
+      "repository": "XTLS/Xray-core",
+      "repository_url": "https://github.com/XTLS/Xray-core",
+      "metadata_url": "https://api.github.com/repos/XTLS/Xray-core",
+      "stars": 42613,
+      "forks": 6104,
+      "open_issues_and_pull_requests": 70,
+      "pushed_at": "2026-11-04T11:01:45Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "MPL-2.0",
+      "latest_published_non_prerelease": {
+        "tag": "v26.10.31",
+        "published_at": "2026-10-31T13:37:42Z",
+        "url": "https://github.com/XTLS/Xray-core/releases/tag/v26.10.31"
+      },
+      "inspected_commit": "a4a3dff5b20c2faae567b742c172c7b95e75c083",
+      "license_inspected": {
+        "url": "https://github.com/XTLS/Xray-core/blob/v26.10.31/LICENSE",
+        "git_blob_sha": "a612ad9813b006ce81d1ee438dd784da99a54007",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "remnawave/panel",
+      "repository_url": "https://github.com/remnawave/panel",
+      "metadata_url": "https://api.github.com/repos/remnawave/panel",
+      "stars": 5307,
+      "forks": 311,
+      "open_issues_and_pull_requests": 27,
+      "pushed_at": "2026-11-02T21:40:49Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "AGPL-3.0",
+      "latest_published_non_prerelease": {
+        "tag": "3.4.8",
+        "published_at": "2026-11-02T21:40:53Z",
+        "url": "https://github.com/remnawave/panel/releases/tag/3.4.8"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/remnawave/panel/blob/3.4.8/LICENCE",
+        "git_blob_sha": "a6821bcea356907e2fc0ee9116194fe7c5fc0be9",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "remnawave/backend",
+      "repository_url": "https://github.com/remnawave/backend",
+      "metadata_url": "https://api.github.com/repos/remnawave/backend",
+      "stars": 239,
+      "forks": 158,
+      "open_issues_and_pull_requests": 28,
+      "pushed_at": "2026-11-02T21:37:22Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "AGPL-3.0",
+      "latest_published_non_prerelease": {
+        "tag": "3.4.8",
+        "published_at": "2026-11-02T21:40:09Z",
+        "url": "https://github.com/remnawave/backend/releases/tag/3.4.8"
+      },
+      "inspected_commit": "4e989707a20785ea7d445ddb1e09132d800f48d8",
+      "license_inspected": {
+        "url": "https://github.com/remnawave/backend/blob/3.4.8/LICENCE",
+        "git_blob_sha": "a6821bcea356907e2fc0ee9116194fe7c5fc0be9",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "remnawave/frontend",
+      "repository_url": "https://github.com/remnawave/frontend",
+      "metadata_url": "https://api.github.com/repos/remnawave/frontend",
+      "stars": 140,
+      "forks": 90,
+      "open_issues_and_pull_requests": 10,
+      "pushed_at": "2026-11-02T21:35:06Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "AGPL-3.0",
+      "latest_published_non_prerelease": null,
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/remnawave/frontend/blob/3.4.8/LICENCE",
+        "git_blob_sha": "a6821bcea356907e2fc0ee9116194fe7c5fc0be9",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "remnawave/node",
+      "repository_url": "https://github.com/remnawave/node",
+      "metadata_url": "https://api.github.com/repos/remnawave/node",
+      "stars": 195,
+      "forks": 79,
+      "open_issues_and_pull_requests": 7,
+      "pushed_at": "2026-11-02T21:30:56Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "AGPL-3.0",
+      "latest_published_non_prerelease": {
+        "tag": "3.4.4",
+        "published_at": "2026-11-02T21:33:11Z",
+        "url": "https://github.com/remnawave/node/releases/tag/3.4.4"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/remnawave/node/blob/3.4.4/LICENCE",
+        "git_blob_sha": "a6821bcea356907e2fc0ee9116194fe7c5fc0be9",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "Gozargah/Marzban",
+      "repository_url": "https://github.com/Gozargah/Marzban",
+      "metadata_url": "https://api.github.com/repos/Gozargah/Marzban",
+      "stars": 7506,
+      "forks": 1274,
+      "open_issues_and_pull_requests": 95,
+      "pushed_at": "2026-11-02T05:42:58Z",
+      "archived": false,
+      "default_branch": "master",
+      "detected_spdx": "AGPL-3.0",
+      "latest_published_non_prerelease": {
+        "tag": "v0.8.4",
+        "published_at": "2025-01-09T16:11:13Z",
+        "url": "https://github.com/Gozargah/Marzban/releases/tag/v0.8.4"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/Gozargah/Marzban/blob/v0.8.4/LICENSE",
+        "git_blob_sha": "425d0879d1b71c44762a51225e36323c23701b21",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "MHSanaei/3x-ui",
+      "repository_url": "https://github.com/MHSanaei/3x-ui",
+      "metadata_url": "https://api.github.com/repos/MHSanaei/3x-ui",
+      "stars": 49283,
+      "forks": 12632,
+      "open_issues_and_pull_requests": 245,
+      "pushed_at": "2026-11-03T15:10:25Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "GPL-3.0",
+      "latest_published_non_prerelease": {
+        "tag": "v3.11.0",
+        "published_at": "2026-10-25T19:09:16Z",
+        "url": "https://github.com/MHSanaei/3x-ui/releases/tag/v3.11.0"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/MHSanaei/3x-ui/blob/v3.11.0/LICENSE",
+        "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "hiddify/Hiddify-Manager",
+      "repository_url": "https://github.com/hiddify/Hiddify-Manager",
+      "metadata_url": "https://api.github.com/repos/hiddify/Hiddify-Manager",
+      "stars": 9455,
+      "forks": 1044,
+      "open_issues_and_pull_requests": 57,
+      "pushed_at": "2026-11-02T21:13:59Z",
+      "archived": false,
+      "default_branch": "dev",
+      "detected_spdx": "GPL-3.0",
+      "latest_published_non_prerelease": {
+        "tag": "v14.0.5",
+        "published_at": "2026-10-20T10:24:38Z",
+        "url": "https://github.com/hiddify/Hiddify-Manager/releases/tag/v14.0.5"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/hiddify/Hiddify-Manager/blob/v14.0.5/LICENSE",
+        "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "snoups/remnashop",
+      "repository_url": "https://github.com/snoups/remnashop",
+      "metadata_url": "https://api.github.com/repos/snoups/remnashop",
+      "stars": 534,
+      "forks": 93,
+      "open_issues_and_pull_requests": 16,
+      "pushed_at": "2026-08-06T12:49:32Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "MIT",
+      "latest_published_non_prerelease": {
+        "tag": "v0.8.2",
+        "published_at": "2026-06-23T07:24:33Z",
+        "url": "https://github.com/snoups/remnashop/releases/tag/v0.8.2"
+      },
+      "inspected_commit": "06350c6cb3e1f13b4da316852f102bee6bf26949",
+      "license_inspected": {
+        "url": "https://github.com/snoups/remnashop/blob/v0.8.2/LICENSE",
+        "git_blob_sha": "ea98cdee4cb4d94f0b76118677ca78c2f7be85c3",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot",
+      "repository_url": "https://github.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot",
+      "metadata_url": "https://api.github.com/repos/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot",
+      "stars": 1185,
+      "forks": 295,
+      "open_issues_and_pull_requests": 134,
+      "pushed_at": "2026-11-03T17:01:17Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "NOASSERTION",
+      "latest_published_non_prerelease": {
+        "tag": "v5.2.0",
+        "published_at": "2026-11-03T16:33:46Z",
+        "url": "https://github.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot/releases/tag/v5.2.0"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot/blob/v5.2.0/LICENSE",
+        "git_blob_sha": "a65fdef6c4082f07ee15eb815a31cbac98375f37",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "aiogram/aiogram",
+      "repository_url": "https://github.com/aiogram/aiogram",
+      "metadata_url": "https://api.github.com/repos/aiogram/aiogram",
+      "stars": 5913,
+      "forks": 976,
+      "open_issues_and_pull_requests": 62,
+      "pushed_at": "2026-11-01T18:45:57Z",
+      "archived": false,
+      "default_branch": "dev-3.x",
+      "detected_spdx": "MIT",
+      "latest_published_non_prerelease": {
+        "tag": "v3.31.0",
+        "published_at": "2026-08-25T23:59:50Z",
+        "url": "https://github.com/aiogram/aiogram/releases/tag/v3.31.0"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/aiogram/aiogram/blob/v3.31.0/LICENSE",
+        "git_blob_sha": "caa060cc11617395df2f01be9287264ab25f9c5f",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "pgvector/pgvector",
+      "repository_url": "https://github.com/pgvector/pgvector",
+      "metadata_url": "https://api.github.com/repos/pgvector/pgvector",
+      "stars": 23579,
+      "forks": 1382,
+      "open_issues_and_pull_requests": 15,
+      "pushed_at": "2026-11-03T19:57:30Z",
+      "archived": false,
+      "default_branch": "master",
+      "detected_spdx": "NOASSERTION",
+      "latest_published_non_prerelease": null,
+      "inspected_commit": "f37c13f68b57d2c3472b2214fbcff699d6d34876",
+      "license_inspected": {
+        "url": "https://github.com/pgvector/pgvector/blob/v0.8.7/LICENSE",
+        "git_blob_sha": "fc5f177fa5d9c0d20a949f4b4faa028999977008",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "prometheus/prometheus",
+      "repository_url": "https://github.com/prometheus/prometheus",
+      "metadata_url": "https://api.github.com/repos/prometheus/prometheus",
+      "stars": 66935,
+      "forks": 10965,
+      "open_issues_and_pull_requests": 1047,
+      "pushed_at": "2026-11-04T13:33:05Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "Apache-2.0",
+      "latest_published_non_prerelease": {
+        "tag": "v3.15.1",
+        "published_at": "2026-10-21T16:15:57Z",
+        "url": "https://github.com/prometheus/prometheus/releases/tag/v3.15.1"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/prometheus/prometheus/blob/v3.15.1/LICENSE",
+        "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "prometheus/blackbox_exporter",
+      "repository_url": "https://github.com/prometheus/blackbox_exporter",
+      "metadata_url": "https://api.github.com/repos/prometheus/blackbox_exporter",
+      "stars": 5930,
+      "forks": 1245,
+      "open_issues_and_pull_requests": 123,
+      "pushed_at": "2026-11-01T15:30:04Z",
+      "archived": false,
+      "default_branch": "master",
+      "detected_spdx": "Apache-2.0",
+      "latest_published_non_prerelease": {
+        "tag": "v0.29.1",
+        "published_at": "2026-10-21T18:44:19Z",
+        "url": "https://github.com/prometheus/blackbox_exporter/releases/tag/v0.29.1"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/prometheus/blackbox_exporter/blob/v0.29.1/LICENSE",
+        "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "prometheus/alertmanager",
+      "repository_url": "https://github.com/prometheus/alertmanager",
+      "metadata_url": "https://api.github.com/repos/prometheus/alertmanager",
+      "stars": 8679,
+      "forks": 2497,
+      "open_issues_and_pull_requests": 430,
+      "pushed_at": "2026-11-01T15:10:34Z",
+      "archived": false,
+      "default_branch": "main",
+      "detected_spdx": "Apache-2.0",
+      "latest_published_non_prerelease": {
+        "tag": "v0.34.2",
+        "published_at": "2026-10-29T10:04:06Z",
+        "url": "https://github.com/prometheus/alertmanager/releases/tag/v0.34.2"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/prometheus/alertmanager/blob/v0.34.2/LICENSE",
+        "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "louislam/uptime-kuma",
+      "repository_url": "https://github.com/louislam/uptime-kuma",
+      "metadata_url": "https://api.github.com/repos/louislam/uptime-kuma",
+      "stars": 93246,
+      "forks": 8658,
+      "open_issues_and_pull_requests": 857,
+      "pushed_at": "2026-11-04T00:05:04Z",
+      "archived": false,
+      "default_branch": "master",
+      "detected_spdx": "MIT",
+      "latest_published_non_prerelease": {
+        "tag": "2.5.9",
+        "published_at": "2026-10-31T16:03:58Z",
+        "url": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.9"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/louislam/uptime-kuma/blob/2.5.9/LICENSE",
+        "git_blob_sha": "b811362292eb825167805e277a3b66909d5175b5",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "restic/restic",
+      "repository_url": "https://github.com/restic/restic",
+      "metadata_url": "https://api.github.com/repos/restic/restic",
+      "stars": 36996,
+      "forks": 1951,
+      "open_issues_and_pull_requests": 658,
+      "pushed_at": "2026-11-01T01:42:59Z",
+      "archived": false,
+      "default_branch": "master",
+      "detected_spdx": "BSD-2-Clause",
+      "latest_published_non_prerelease": {
+        "tag": "v0.19.1",
+        "published_at": "2026-07-05T08:13:33Z",
+        "url": "https://github.com/restic/restic/releases/tag/v0.19.1"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/restic/restic/blob/v0.19.1/LICENSE",
+        "git_blob_sha": "29b2ee55a92ff2c5516d7b916224c85fa7e9139a",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "ansible/ansible",
+      "repository_url": "https://github.com/ansible/ansible",
+      "metadata_url": "https://api.github.com/repos/ansible/ansible",
+      "stars": 71234,
+      "forks": 24444,
+      "open_issues_and_pull_requests": 880,
+      "pushed_at": "2026-11-04T00:38:18Z",
+      "archived": false,
+      "default_branch": "devel",
+      "detected_spdx": "GPL-3.0",
+      "latest_published_non_prerelease": {
+        "tag": "v2.22.0",
+        "published_at": "2026-11-02T17:35:29Z",
+        "url": "https://github.com/ansible/ansible/releases/tag/v2.22.0"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/ansible/ansible/blob/v2.22.0/COPYING",
+        "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "remnawave/python-sdk",
+      "repository_url": "https://github.com/remnawave/python-sdk",
+      "metadata_url": "https://api.github.com/repos/remnawave/python-sdk",
+      "stars": 46,
+      "forks": 29,
+      "open_issues_and_pull_requests": 5,
+      "pushed_at": "2026-07-05T16:38:08Z",
+      "archived": true,
+      "default_branch": "production",
+      "detected_spdx": "MIT",
+      "latest_published_non_prerelease": {
+        "tag": "v2.1.1",
+        "published_at": "2025-08-15T21:20:22Z",
+        "url": "https://github.com/remnawave/python-sdk/releases/tag/v2.1.1"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/remnawave/python-sdk/blob/v2.1.1/LICENSE",
+        "git_blob_sha": "a2f2204eaf92eefad82169b3f1d3982a40440569",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "remnashop/remnapy",
+      "repository_url": "https://github.com/remnashop/remnapy",
+      "metadata_url": "https://api.github.com/repos/remnashop/remnapy",
+      "stars": 8,
+      "forks": 4,
+      "open_issues_and_pull_requests": 0,
+      "pushed_at": "2026-08-06T12:17:08Z",
+      "archived": false,
+      "default_branch": "production",
+      "detected_spdx": "MIT",
+      "latest_published_non_prerelease": {
+        "tag": "v3.2.1",
+        "published_at": "2026-08-06T12:12:04Z",
+        "url": "https://github.com/remnashop/remnapy/releases/tag/v3.2.1"
+      },
+      "inspected_commit": null,
+      "license_inspected": {
+        "url": "https://github.com/remnashop/remnapy/blob/v3.2.1/LICENSE",
+        "git_blob_sha": "a2f2204eaf92eefad82169b3f1d3982a40440569",
+        "full_text_read": true
+      }
+    },
+    {
+      "repository": "kesevone/remnawave-sdk",
+      "repository_url": "https://github.com/kesevone/remnawave-sdk",
+      "metadata_url": "https://api.github.com/repos/kesevone/remnawave-sdk",
+      "stars": 1,
+      "forks": 0,
+      "open_issues_and_pull_requests": 0,
+      "pushed_at": "2025-03-23T23:21:50Z",
+      "archived": true,
+      "default_branch": "main",
+      "detected_spdx": "MIT",
+      "latest_published_non_prerelease": null,
+      "inspected_commit": null,
+      "license_inspected": null
+    }
+  ]
+}

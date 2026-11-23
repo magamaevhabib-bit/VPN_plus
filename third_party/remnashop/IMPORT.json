@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "repository": "snoups/remnashop",
+  "commit": "06350c6cb3e1f13b4da316852f102bee6bf26949",
+  "license": "MIT",
+  "license_blob_sha": "ea98cdee4cb4d94f0b76118677ca78c2f7be85c3",
+  "license_file": "third_party/remnashop/LICENSE",
+  "source_url": "https://github.com/snoups/remnashop/blob/v0.8.2/src/infrastructure/payment_gateways/telegram_stars.py",
+  "target": "backend/vpnplus/stars.py",
+  "changes": [
+    "No aiogram/FastAPI dependency in pure invoice builder",
+    "Order-owned payload instead of creating unrelated payment UUID",
+    "Strict integer XTR amount; no Decimal truncation",
+    "No network, purchase handler, scheduler or node writes"
+  ]
+}

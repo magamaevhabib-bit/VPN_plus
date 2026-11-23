@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "imported_at": "2026-11-03T18:14:26+03:00",
+  "source_directory": "/Users/USER/Downloads/vpn-service-kit",
+  "source_archive": "/Users/USER/Downloads/vpn-service-kit-v1.1.zip",
+  "archive_path": "reference/vpn-service-kit-v1.1.zip",
+  "archive_sha256": "0dcd39b72c7540baa7c83d14c793137fd6160b91160c921b75bf1b3cd325b9b0",
+  "spec_root": "spec/v1.1",
+  "manifest_sha256": "17f99edd04c7c94d692b447a4f505ffd4cfeb837808aa2b0e8ba7ecb2bf3157d",
+  "imported_file_count": 37,
+  "omitted_paths": [
+    "config/example.env"
+  ],
+  "omission_reason": "Active workspace policy denies *.env reads. No .env entry was extracted; original validator must not be executed in this workspace.",
+  "original_scripts_executed": false,
+  "remote_systems_modified": false
+}

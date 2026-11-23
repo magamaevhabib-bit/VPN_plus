@@ -1,0 +1,205 @@
+{
+  "services": {
+    "billing-db": {
+      "image": "pgvector/pgvector:0.8.7-pg17-bookworm",
+      "environment": {
+        "POSTGRES_USER": "vpnplus_billing",
+        "POSTGRES_DB": "vpnplus_billing",
+        "POSTGRES_PASSWORD": "${VPNPLUS_LAB_BILLING_DB_PASSWORD}"
+      },
+      "ports": [
+        "127.0.0.1:15432:5432"
+      ],
+      "volumes": [
+        "billing-data:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-U",
+          "vpnplus_billing",
+          "-d",
+          "vpnplus_billing"
+        ],
+        "interval": "3s",
+        "timeout": "3s",
+        "retries": 30
+      },
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "local-synthetic-poc"
+      }
+    },
+    "remnawave-db": {
+      "image": "postgres:18.4",
+      "environment": {
+        "POSTGRES_USER": "vpnplus_rw",
+        "POSTGRES_DB": "remnawave",
+        "POSTGRES_PASSWORD": "${VPNPLUS_LAB_RW_DB_PASSWORD}",
+        "TZ": "UTC"
+      },
+      "volumes": [
+        "remnawave-data:/var/lib/postgresql"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-U",
+          "vpnplus_rw",
+          "-d",
+          "remnawave"
+        ],
+        "interval": "3s",
+        "timeout": "3s",
+        "retries": 30
+      },
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "local-synthetic-poc"
+      }
+    },
+    "remnawave-valkey": {
+      "image": "valkey/valkey:9-alpine",
+      "command": [
+        "valkey-server",
+        "--save",
+        "",
+        "--appendonly",
+        "no",
+        "--maxmemory",
+        "128mb",
+        "--maxmemory-policy",
+        "noeviction"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "valkey-cli",
+          "ping"
+        ],
+        "interval": "3s",
+        "timeout": "3s",
+        "retries": 30
+      },
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "local-synthetic-poc"
+      }
+    },
+    "remnawave": {
+      "image": "remnawave/backend:3.4.8",
+      "environment": {
+        "DATABASE_URL": "postgresql://vpnplus_rw:${VPNPLUS_LAB_RW_DB_PASSWORD}@remnawave-db:5432/remnawave",
+        "APP_SECRET": "${VPNPLUS_LAB_APP_SECRET}",
+        "FRONT_END_DOMAIN": "https://localhost:13443",
+        "SUB_PUBLIC_DOMAIN": "localhost:13443",
+        "METRICS_USER": "vpnplus_lab",
+        "METRICS_PASS": "${VPNPLUS_LAB_METRICS_PASSWORD}",
+        "REDIS_HOST": "remnawave-valkey",
+        "REDIS_PORT": "6379",
+        "REDIS_DB": "1",
+        "APP_PORT": "3000",
+        "METRICS_PORT": "3001",
+        "API_INSTANCES": "1",
+        "WORKER_INSTANCES": "1",
+        "NODE_OPTIONS": "--max-old-space-size=384",
+        "IS_HTTP_LOGGING_ENABLED": "false",
+        "ENABLE_DEBUG_LOGS": "false",
+        "IS_TELEGRAM_NOTIFICATIONS_ENABLED": "false",
+        "WEBHOOK_ENABLED": "false"
+      },
+      "depends_on": {
+        "remnawave-db": {
+          "condition": "service_healthy"
+        },
+        "remnawave-valkey": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "http://localhost:3001/health"
+        ],
+        "interval": "5s",
+        "timeout": "5s",
+        "start_period": "30s",
+        "retries": 30
+      },
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "local-synthetic-poc"
+      }
+    },
+    "edge": {
+      "image": "nginx:1.28-alpine",
+      "ports": [
+        "127.0.0.1:13443:8443"
+      ],
+      "depends_on": {
+        "remnawave": {
+          "condition": "service_healthy"
+        }
+      },
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "local-synthetic-poc"
+      }
+    },
+    "node-a": {
+      "image": "remnawave/node:3.4.4",
+      "profiles": [
+        "nodes"
+      ],
+      "environment": {
+        "NODE_PORT": "2222",
+        "SECRET_KEY": "${VPNPLUS_LAB_NODE_SECRET:-}",
+        "NFTABLES_LOGGING": "false"
+      },
+      "ports": [
+        "127.0.0.1:18443:10443"
+      ],
+      "depends_on": {
+        "remnawave": {
+          "condition": "service_healthy"
+        }
+      },
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "local-synthetic-poc"
+      }
+    },
+    "node-b": {
+      "image": "remnawave/node:3.4.4",
+      "profiles": [
+        "nodes"
+      ],
+      "environment": {
+        "NODE_PORT": "2222",
+        "SECRET_KEY": "${VPNPLUS_LAB_NODE_SECRET:-}",
+        "NFTABLES_LOGGING": "false"
+      },
+      "ports": [
+        "127.0.0.1:19443:10443"
+      ],
+      "depends_on": {
+        "remnawave": {
+          "condition": "service_healthy"
+        }
+      },
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "local-synthetic-poc"
+      }
+    }
+  },
+  "volumes": {
+    "billing-data": {},
+    "remnawave-data": {}
+  }
+}

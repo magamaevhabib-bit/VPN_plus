@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "HealthEvent v1",
+  "required": [
+    "schema_version",
+    "event_id",
+    "occurred_at",
+    "node_id",
+    "probe_id",
+    "network_scope",
+    "status",
+    "consecutive_failures",
+    "measurements",
+    "config_hash"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "node_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "probe_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "network_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "region",
+        "operator"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "cloud",
+            "target_network",
+            "local_node"
+          ]
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "operator": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "healthy",
+        "failed",
+        "unknown"
+      ]
+    },
+    "consecutive_failures": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "process_up": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "transport_ok": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tunnel_ok": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "dns_ok": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "https_ok": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "expected_egress_ok": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "latency_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 60000
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        }
+      }
+    },
+    "config_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "event_id": "11111111-1111-4111-8111-111111111111",
+  "occurred_at": "2026-11-03T09:00:00Z",
+  "node_id": "22222222-2222-4222-8222-222222222222",
+  "probe_id": "demo-probe-cloud-1",
+  "network_scope": {
+    "kind": "cloud",
+    "region": "demo-region",
+    "operator": null
+  },
+  "status": "failed",
+  "consecutive_failures": 3,
+  "measurements": {
+    "process_up": true,
+    "transport_ok": true,
+    "tunnel_ok": false,
+    "dns_ok": null,
+    "https_ok": false,
+    "expected_egress_ok": null,
+    "latency_ms": null,
+    "error_code": "DEMO_TUNNEL_TIMEOUT"
+  },
+  "config_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "selected_stack_poc",
+  "host_python_observed": "3.15.2",
+  "product_python_version": "3.12",
+  "web_framework": null,
+  "bot_framework_candidate": "aiogram",
+  "db_driver": null,
+  "migration_tool": null,
+  "dev_jsonschema_requested": "4.26.0",
+  "dev_dependencies_resolved_lock": null,
+  "local_postgres_image_tag": "pgvector/pgvector:0.8.7-pg17-bookworm",
+  "local_postgres_image_digest": null,
+  "local_postgres_actual_version": null,
+  "vpn_core_candidate": "Xray-core",
+  "vpn_core_version": "v26.10.31",
+  "model_candidate": "drex-v2.0",
+  "model_available_to_key_verified": false,
+  "embedding_model": null,
+  "client_versions": {
+    "android": null,
+    "ios": null,
+    "macos": null,
+    "windows": null
+  },
+  "production_release_locked": false,
+  "product_runtime_validated": false,
+  "host_contract_tests_python": "3.15.2",
+  "remnawave_backend_version": "3.4.8",
+  "remnawave_node_version": "3.4.4",
+  "remnashop_donor_version": "v0.8.2",
+  "remnashop_runtime_adopted": false
+}

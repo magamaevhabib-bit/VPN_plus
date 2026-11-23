@@ -1,0 +1,376 @@
+{
+  "prepared_on": "2026-11-23",
+  "source_commit": "edb0eda",
+  "original_document_count": 55,
+  "published_file_count_before_manifest": 89,
+  "personal_path_redactions": [
+    "config/source-lock.json",
+    "docs/DEVELOPMENT.md",
+    "docs/LOCAL_LAB.md",
+    "handoff/pc-bridge/CODEX_TASK_INSTALL_BRIDGE.md",
+    "handoff/windows/ALL_IN_ONE.md",
+    "handoff/windows/CODEX_TASK.md"
+  ],
+  "checks": {
+    "relative_markdown_links": "passed",
+    "high_confidence_secret_patterns": "checked before snapshot"
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "135bea5608e418b896ee9206aeac41e83eb4fcda11d51759541553b37c9f5e0f"
+    },
+    {
+      "path": "PUBLICATION.md",
+      "sha256": "1d711345cdae88fe97056e18f0287a77b20c952c2b2a8aa1a6c19ecea603e4a8"
+    },
+    {
+      "path": "README.md",
+      "sha256": "951fe603416eaec63030895e1d4223b32d3d06f1826d819fda75168cb412c0e5"
+    },
+    {
+      "path": "START_WINDOWS.md",
+      "sha256": "697d9a0dbbe1431d59f902c0690defea0ff830b1824a41fad00756ff2e978ac7"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "4544d192112c883830ae26ab11fc4f592955b4fcfa5ecd1ba009eb63fe724410"
+    },
+    {
+      "path": "backend/README.md",
+      "sha256": "b5e5483c5e93d224d3025970d85711cc1a3ee50d600be8e017f62582610929ce"
+    },
+    {
+      "path": "backend/vpnplus/remnawave.py",
+      "sha256": "8938605015e098bcff5942a921dbcc38b0ef43a2662e58583f131d16b092584e"
+    },
+    {
+      "path": "backend/vpnplus/stars.py",
+      "sha256": "09ce8ba4152905bda2c6237443ff9f87ab2787f8c7c718cac13c6c6694e1df89"
+    },
+    {
+      "path": "config/acceptance.json",
+      "sha256": "76a3cd9375c12078e3d1faad73eb88ef4d9deba4e91d3b527ba2d7c4494ab05b"
+    },
+    {
+      "path": "config/components-research-2026-11-04.json",
+      "sha256": "891a4063b28d992fdc6e5b95cf305626d155d5c5d664ecc432dfc114191a36b9"
+    },
+    {
+      "path": "config/inventory.example.json",
+      "sha256": "48fe6ef48ae71bfd1a9b48f60e819f4a27a6d2ba3fb0261d51c2fb8921d123ed"
+    },
+    {
+      "path": "config/source-lock.json",
+      "sha256": "01b454043413dc5069d9423155828cafd1940a3810ad0c1a01a459205516be50"
+    },
+    {
+      "path": "config/stack.selection.json",
+      "sha256": "cf4b7d2ba65f13d420619d009a4f64e6da808e079c452c98aa84bf5a976206d8"
+    },
+    {
+      "path": "config/versions.json",
+      "sha256": "5b210df8f5f8826f50c005c32e7c616818152b3f11c69a9f0d840c2ed40aff9e"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "156c898e10e21c27e55de29f012a328d9fca49babfb608d06cf5bd2c5934c12b"
+    },
+    {
+      "path": "docs/COMPONENTS_RESEARCH.md",
+      "sha256": "f8f31b90b936fccb1135790ac3a4f73c269e6421cc5e1c4717ca3b450d1cf6a0"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "bf1650f7fb889d01812b6f2c860444ddc025784b8e3fc1a75b79f555cb59f615"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "sha256": "e70736243197c24e1d9cb77401853e4404b32dd9d44006355e50ba91e7d49135"
+    },
+    {
+      "path": "docs/LOCAL_LAB.md",
+      "sha256": "ffcc9e90d7f0438d322bfb1dfebb8e2fe6e4289051e94925ad0835ff70dad41b"
+    },
+    {
+      "path": "docs/PROJECT_AGENTS.md",
+      "sha256": "5aff32a2e32e403837aad0f4789823f9f1e34543000d47268c93a46411ebe647"
+    },
+    {
+      "path": "docs/PROJECT_OVERVIEW.md",
+      "sha256": "8f72ac428dc14b4815e0f9957054c24be8522719cd07c05fda223dcc2157df7a"
+    },
+    {
+      "path": "docs/REVIEW.md",
+      "sha256": "553c8098820083cf55714d36a6a39764ad9058a9f8eef4ae1817729191fcb771"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "946bacb25ee6a446cab1780d9eb8c4bc762f210b4405b03a54de7a79d599227f"
+    },
+    {
+      "path": "docs/STAGE_1.md",
+      "sha256": "b35a6a78a451c46dff94dbed76f51edf8428f656643c9c728493509578bc7e2f"
+    },
+    {
+      "path": "docs/adr/0001-remnawave.md",
+      "sha256": "53cca947775a6673d5c176e3866c76bb20a112ec0287322ce5d032c1c69cc34f"
+    },
+    {
+      "path": "handoff/pc-bridge/CODEX_TASK_INSTALL_BRIDGE.md",
+      "sha256": "e22c8e738857a77a29fa3ea9b62cd9aa0a428f9cf77cd65648ed9792fb6b00b5"
+    },
+    {
+      "path": "handoff/pc-bridge/PC_CLAUDE.md",
+      "sha256": "611bb0e816c125386f1120ce3f24b5af95959e3f90fd0b00a82995fca1f47f7c"
+    },
+    {
+      "path": "handoff/pc-bridge/README.md",
+      "sha256": "346c0130bbf7856c82ea66088773f52f450aadb855c5ebfee76b1fb179f1b2d7"
+    },
+    {
+      "path": "handoff/pc-bridge/SHA256SUMS",
+      "sha256": "c7986611c8043e1b203e5f01a2ed2224b8f87055d8e22a324474fe464a5d2a50"
+    },
+    {
+      "path": "handoff/windows/ACCEPTANCE.md",
+      "sha256": "cbbe009a4cfc528cb0773f1879908a623379a501644b1fa8fcbba6ff5c500920"
+    },
+    {
+      "path": "handoff/windows/ALL_IN_ONE.md",
+      "sha256": "286bb6633a88fc21787046791968cdbb394f3849ea96eb145b0d34eb606b0b5f"
+    },
+    {
+      "path": "handoff/windows/CODEX_TASK.md",
+      "sha256": "e487314e48a68f8eea5e178613ade46fda93a552e4465fefc4334cd0e7f04cac"
+    },
+    {
+      "path": "handoff/windows/DEPLOYMENT.md",
+      "sha256": "59cada51d0f1bdfeb7b00e4789b3086bcdde395c38c49409ed4f7449b5d0da73"
+    },
+    {
+      "path": "handoff/windows/README.md",
+      "sha256": "504217ab438bb572c9e241768d8808695c9fa77179b97f4e1b9834d0169ff513"
+    },
+    {
+      "path": "handoff/windows/REMOTE_CONTROL_GUIDE.html",
+      "sha256": "a0467f1fdd463f845d5be7ce5f64c8b93169347fab0fa715e5eacff3e72c28b7"
+    },
+    {
+      "path": "handoff/windows/REPORT_TEMPLATE.md",
+      "sha256": "d11384a1622c0e0d146a172421aa5a7aca4635764ecb88bb603334639dd7ea41"
+    },
+    {
+      "path": "handoff/windows/TROUBLESHOOTING.md",
+      "sha256": "fc79530a5c0876c04007dba90e70b6af902ab203c93245a4aaea52d6d34afe9c"
+    },
+    {
+      "path": "infra/README.md",
+      "sha256": "abe9605c28712cb544a5f70e638962276f6721cdf80162592a727197a5f70c92"
+    },
+    {
+      "path": "infra/compose.lab.json",
+      "sha256": "f49569eebcc5b6e11a9d65bc086948f3406d4eb75a39982a4dff1ab3efcbae7a"
+    },
+    {
+      "path": "infra/compose.local.json",
+      "sha256": "d1318b45eaf5170831f94482b65114332ae3de730938e71cc837b41f0f239915"
+    },
+    {
+      "path": "infra/lab/nginx.conf",
+      "sha256": "c9d3a78f77788066b362d9eef902fba5a64a7f8ed6bee56283d1e2bba78cc835"
+    },
+    {
+      "path": "infra/lab/tls.cnf",
+      "sha256": "6cff5529ccabca8dd25c7ad53d5ead3675aed7f60a53dd8ac3301407c8121c82"
+    },
+    {
+      "path": "reports/EVIDENCE_TEMPLATE.md",
+      "sha256": "8cffb4cbf720d8b48f99142e4d3ab58798dda214752dd7348e84c1549bf154ca"
+    },
+    {
+      "path": "reports/audit-2026-11-09.md",
+      "sha256": "94a2da9010418ec15c1c4e139cf3e95bea223c14509e5e974ece6739c0ca4273"
+    },
+    {
+      "path": "reports/compatibility-2026-11-04.md",
+      "sha256": "ddeb1bbf1dc258bf91b8a1045892bce0241b5b099bf239bcf079e2e6ab8f84e3"
+    },
+    {
+      "path": "reports/independent-review-2026-11-04.md",
+      "sha256": "5b3d8fc89db559dc1e1440b21493efbe23e1e481e127ae2fa9b8c8bff761e7ee"
+    },
+    {
+      "path": "reports/preparation-checks.txt",
+      "sha256": "f5a8237fd4f96cffd245a334d9ebbb6ef24d84bcc7b49c37b44f7b1c5db5c118"
+    },
+    {
+      "path": "reports/stage-0.md",
+      "sha256": "5c18fb272fe128d417f818fc7733ac91c8cf5fbca520a4db720f226f995a27f7"
+    },
+    {
+      "path": "reports/stage1-checks-2026-11-04.txt",
+      "sha256": "72f83499fcbaaae18891f7e20e8d1bb6aec7528d284a035ceaf2d994bb6f8d7f"
+    },
+    {
+      "path": "reports/windows-handoff-preparation.md",
+      "sha256": "c590f211029e38426a9c47bdae80d69d4f8b61454ffde48cdfba4ba8719a55bc"
+    },
+    {
+      "path": "scripts/lab.py",
+      "sha256": "ba3f3ba5caaef1225c0467777901bf13488e8c196282525eedf9a33d5fbf4d5a"
+    },
+    {
+      "path": "spec/v1.1/ACCEPTANCE_TESTS.md",
+      "sha256": "9ccf455c7cd7ed0afb2623a12ed9f34aee1ed30ccdc0d84dbbf9fc12f58df1b6"
+    },
+    {
+      "path": "spec/v1.1/AGENTS.md",
+      "sha256": "200956a8e737c67c6794f6218f290446fbe23fc0372af90f1310e65295d4937d"
+    },
+    {
+      "path": "spec/v1.1/ARCHITECTURE.md",
+      "sha256": "fab4511b90f58b553dbd8f8f3d32eb29fc00414ac941cd671a8a6b498e8beae4"
+    },
+    {
+      "path": "spec/v1.1/AUTO_REPAIR.md",
+      "sha256": "eeb23b4a795505ef60084fa89ce6376bb9cc92bfcece01b6325611eb02263be5"
+    },
+    {
+      "path": "spec/v1.1/CHANGELOG.md",
+      "sha256": "59f391050a2d9707bb0989b04c808e07d1cd18f03ff6ed5ac6658bca5abdebdf"
+    },
+    {
+      "path": "spec/v1.1/CLIENT_COMPATIBILITY.md",
+      "sha256": "4f9e7fdf986c9c0df726dad58ef728b6b794b9cecd12c946cf8d82808e8b46e6"
+    },
+    {
+      "path": "spec/v1.1/CONNECTION_HEALTH.md",
+      "sha256": "7556da35589a0a8a23c77ca96fb4b3b9b97dd97ccfdf611c864b61b31dab5799"
+    },
+    {
+      "path": "spec/v1.1/DATA_MODEL.md",
+      "sha256": "8d73ab46e0f23a9dec65765ee4f4eaafac170f855b4bf92cd50fa6dcebdbb27b"
+    },
+    {
+      "path": "spec/v1.1/DECISIONS.md",
+      "sha256": "94a49843f82f4d1af42eee12867cb0ab475b3adc567eb67707d3525cce7b507d"
+    },
+    {
+      "path": "spec/v1.1/DEPLOYMENT.md",
+      "sha256": "dcd77696aa91729350d6edb3b5104a0d0813486423f0ad12684d5aafe08cc220"
+    },
+    {
+      "path": "spec/v1.1/EXECUTOR_CONTRACT.md",
+      "sha256": "e29c34473107fc3725071631512c785bbd227850056d01379eb3d2107842608a"
+    },
+    {
+      "path": "spec/v1.1/IMPLEMENTATION_PLAN.md",
+      "sha256": "464990984b880280488642f6cf520f26f46c1f99aac98eed8fa2227d5ba6372c"
+    },
+    {
+      "path": "spec/v1.1/MANIFEST.sha256",
+      "sha256": "17f99edd04c7c94d692b447a4f505ffd4cfeb837808aa2b0e8ba7ecb2bf3157d"
+    },
+    {
+      "path": "spec/v1.1/MODEL_AND_RAG.md",
+      "sha256": "4222b3dac8c4b443536978dc7843438fcb6c7aa0e1c3bbf9f1b51f9e7079b51c"
+    },
+    {
+      "path": "spec/v1.1/PAYMENTS_AND_SUBSCRIPTIONS.md",
+      "sha256": "d08374cf08f8b5e5d499161b5b9dbdddee6370f40703b3d81d2ab903bc865e0b"
+    },
+    {
+      "path": "spec/v1.1/PRODUCT.md",
+      "sha256": "a82c03621db140af84caaf0770cb8e243c878e0049a399a9207a919374c3b2f7"
+    },
+    {
+      "path": "spec/v1.1/README.md",
+      "sha256": "2f82e543460ca35ab9a45f31260d7b4aeca054674a1a3b44e20b051f0fb7fc3f"
+    },
+    {
+      "path": "spec/v1.1/REVIEW_GPT.md",
+      "sha256": "1fd20348071d99fbd78fbe0ea6c67d11c2bcb852a285c38f21cb779ffb026362"
+    },
+    {
+      "path": "spec/v1.1/RUNBOOKS.md",
+      "sha256": "3addbee73640461a4660dcab8e5a2487b40425880f85d2f68a2e835523a19d11"
+    },
+    {
+      "path": "spec/v1.1/SECURITY.md",
+      "sha256": "42f346df69b9cd3f72c53a98e0482d6af386e146d45ccc475284fd52c2c5b381"
+    },
+    {
+      "path": "spec/v1.1/SOURCES_AND_LICENSES.md",
+      "sha256": "d264148b5a214ace241a750257f93f48cd6e39975a96e7192526b09e442114e4"
+    },
+    {
+      "path": "spec/v1.1/TEAM.md",
+      "sha256": "ef342aa0a6c2daca382392afc18e99493e1a5181b67b964454bcff27636c4a80"
+    },
+    {
+      "path": "spec/v1.1/VALIDATION.md",
+      "sha256": "f2cc5546cca76a0be85db9b6a3c23046e94514434b2bda07ef05d2abc69d9b64"
+    },
+    {
+      "path": "spec/v1.1/config/policy.example.json",
+      "sha256": "df48622cd8d6e5aca7f538918c43ab81d13195a12090774dfd1125b4e50a9e7e"
+    },
+    {
+      "path": "spec/v1.1/db/001_core.sql",
+      "sha256": "f4dc69365fa86f515e7d2ea37c715f7f468285787d987504722b1dedc86f22c2"
+    },
+    {
+      "path": "spec/v1.1/examples/health-event.json",
+      "sha256": "a3d8480c508d7f75f59c05e2d6344b77ad7b64479921820eb278dfa3bfd56472"
+    },
+    {
+      "path": "spec/v1.1/examples/nace-request.json",
+      "sha256": "4d97ca0369757ec524a91461108aed3ea4784a7db7eac9fe71954bfa3bef1da9"
+    },
+    {
+      "path": "spec/v1.1/examples/repair-decision.json",
+      "sha256": "42665ef07f33d8ce2fe11f0fbba20d21640c68d5126127a0f70c00959d812078"
+    },
+    {
+      "path": "spec/v1.1/examples/runbook.json",
+      "sha256": "5fecd94903d2bf6409c086a8555c90672632603d0d6eef2a72fb2cc7785cc62d"
+    },
+    {
+      "path": "spec/v1.1/rag/README.md",
+      "sha256": "a244719329af5a46e3fc4acfb27b384993966b7b1325059d7672e8028509743c"
+    },
+    {
+      "path": "spec/v1.1/rag/source-catalog.json",
+      "sha256": "ee47d50113d628c35116acea019836928648d9dc81ccf432571a32f4927ffc75"
+    },
+    {
+      "path": "spec/v1.1/schemas/executor-command.schema.json",
+      "sha256": "0bd27f8dcb55df793ed05cc7b7adfd4448d8f72fe44a1bc93d4191043282f22b"
+    },
+    {
+      "path": "spec/v1.1/schemas/health-event.schema.json",
+      "sha256": "abdd95315ac30f7fd0aba67f8b9d795cfaf0c874e6d41688afdce8f5ae272616"
+    },
+    {
+      "path": "spec/v1.1/schemas/repair-decision.schema.json",
+      "sha256": "4153710d49a5330c13ce2180dcbd5963ea6696f597b51615f2cbd23840d30b9c"
+    },
+    {
+      "path": "spec/v1.1/schemas/repair-plan.schema.json",
+      "sha256": "3a13fd720eb06c75e00bc47decf653b7356a2431d49d6118cd3a35117f77dd34"
+    },
+    {
+      "path": "spec/v1.1/schemas/runbook.schema.json",
+      "sha256": "0eaa73f6930363c719acab80ff7e55b5e06a37064a4109dcc7bdef6c656b4961"
+    },
+    {
+      "path": "third_party/remnashop/IMPORT.json",
+      "sha256": "3b1cc5506ae6264bbf38899ad189dc45851bd8f36a46e4a953c87365a2d63f58"
+    },
+    {
+      "path": "third_party/remnashop/LICENSE",
+      "sha256": "6fecddda6c2a4b62c9d93df922700edf93b874e93d3d3d1a347bae4b6e3dbb0a"
+    }
+  ]
+}

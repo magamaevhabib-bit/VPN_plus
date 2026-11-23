@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-11-03",
+  "note": "Каталог ссылок, не импортированная и не проверенная на стенде база знаний. Перед импортом закрепить commit и лицензию контента.",
+  "sources": [
+    {
+      "id": "xray",
+      "repository_url": "https://github.com/XTLS/Xray-core",
+      "license_url": "https://github.com/XTLS/Xray-core/blob/main/LICENSE",
+      "license_observed": "MPL-2.0",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "aiogram",
+      "repository_url": "https://github.com/aiogram/aiogram",
+      "license_url": "https://github.com/aiogram/aiogram/blob/dev-3.x/LICENSE",
+      "license_observed": "MIT",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "pgvector",
+      "repository_url": "https://github.com/pgvector/pgvector",
+      "license_url": "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+      "license_observed": "PostgreSQL",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "blackbox",
+      "repository_url": "https://github.com/prometheus/blackbox_exporter",
+      "license_url": "https://github.com/prometheus/blackbox_exporter/blob/master/LICENSE",
+      "license_observed": "Apache-2.0",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "prometheus",
+      "repository_url": "https://github.com/prometheus/prometheus",
+      "license_url": "https://github.com/prometheus/prometheus/blob/main/LICENSE",
+      "license_observed": "Apache-2.0",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "alertmanager",
+      "repository_url": "https://github.com/prometheus/alertmanager",
+      "license_url": "https://github.com/prometheus/alertmanager/blob/main/LICENSE",
+      "license_observed": "Apache-2.0",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "ansible",
+      "repository_url": "https://github.com/ansible/ansible",
+      "license_url": "https://github.com/ansible/ansible/blob/devel/COPYING",
+      "license_observed": "GPL-3.0-or-later; verify components",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "sing-box",
+      "repository_url": "https://github.com/SagerNet/sing-box",
+      "license_url": "https://github.com/SagerNet/sing-box/blob/testing/LICENSE",
+      "license_observed": "GPL-3.0-or-later + naming condition",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "remnawave",
+      "repository_url": "https://github.com/remnawave/backend",
+      "license_url": "https://github.com/remnawave/backend/blob/main/LICENCE",
+      "license_observed": "AGPL metadata; review exact text",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    },
+    {
+      "id": "nace",
+      "repository_url": "https://github.com/nace-ai/drex-decision-models",
+      "license_url": "https://github.com/nace-ai/drex-decision-models/blob/main/LICENSE",
+      "license_observed": "Apache-2.0 runtime ONLY; weights separate",
+      "pinned_commit": null,
+      "content_imported": false,
+      "production_approved": false
+    }
+  ]
+}

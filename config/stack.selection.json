@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "selected_on": "2026-11-04",
+  "status": "owner_selected; local PoC in progress",
+  "authoritative_billing": "own PostgreSQL ledger and outbox",
+  "remnawave_role": "desired-state projection and node management; HTTP ACK is not node delivery",
+  "artifacts": {
+    "backend": {
+      "repository": "remnawave/backend",
+      "version": "3.4.8",
+      "commit": "4e989707a20785ea7d445ddb1e09132d800f48d8",
+      "image": "remnawave/backend:3.4.8",
+      "oci_digest": null
+    },
+    "node": {
+      "repository": "remnawave/node",
+      "version": "3.4.4",
+      "commit": "c1e40e6d27c68e8a2325419a6c193488d8952984",
+      "image": "remnawave/node:3.4.4",
+      "bundled_core_default": "v26.10.31",
+      "oci_digest": null
+    },
+    "xray": {
+      "repository": "XTLS/Xray-core",
+      "version": "v26.10.31",
+      "commit": "a4a3dff5b20c2faae567b742c172c7b95e75c083",
+      "deployment": "bundled in node, no separate Xray service",
+      "trusted_runtime_binary_sha256": null
+    },
+    "remnashop": {
+      "repository": "snoups/remnashop",
+      "version": "v0.8.2",
+      "commit": "06350c6cb3e1f13b4da316852f102bee6bf26949",
+      "runtime_adopted": false,
+      "adapted_components": [
+        {
+          "source": "src/infrastructure/payment_gateways/telegram_stars.py",
+          "source_git_blob_sha": "b2e2e227390079781ed409209bcb7e0003165ea5",
+          "target": "backend/vpnplus/stars.py",
+          "scope": "invoice construction only; no payment acceptance or provisioning"
+        }
+      ],
+      "planned_components": [
+        "selected UI/localization after event and delivery contracts"
+      ],
+      "excluded_components": [
+        "PurchaseSubscription",
+        "billing UnitOfWork",
+        "Taskiq queues and scheduler",
+        "direct panel provisioning",
+        "remnapy 2.7.0 runtime"
+      ]
+    }
+  },
+  "lab": {
+    "compose": "infra/compose.lab.json",
+    "nodes": 2,
+    "independent_networks_proven": false,
+    "remnawave_valkey_isolated": true,
+    "repair_mode": "shadow",
+    "sales_enabled": false
+  },
+  "gates": {
+    "source_build_defaults_checked": true,
+    "oci_artifacts_verified": false,
+    "runtime_core_verified": false,
+    "live_panel_contract_verified": false,
+    "node_delivery_verified": false,
+    "durable_billing_implemented": false,
+    "local_900s_lease_implemented": false,
+    "tombstone_full_sync_verified": false
+  },
+  "inspected_sources": [
+    {
+      "repository": "remnawave/node",
+      "path": "docker/Dockerfile",
+      "url": "https://github.com/remnawave/node/blob/3.4.4/docker/Dockerfile",
+      "git_blob_sha": "cb058f9f1618359f0e8526906cbd4d87ba135cea"
+    },
+    {
+      "repository": "remnawave/node",
+      "path": "docker-bake.hcl",
+      "url": "https://github.com/remnawave/node/blob/3.4.4/docker-bake.hcl",
+      "git_blob_sha": "b0efaa71ac739827c2bd178491e72e2d781572b0"
+    },
+    {
+      "repository": "remnawave/node",
+      "path": "src/modules/xray-core/core-loader.service.ts",
+      "url": "https://github.com/remnawave/node/blob/3.4.4/src/modules/xray-core/core-loader.service.ts",
+      "git_blob_sha": "9b7695de9dfe1c2601d561bc5e775e5d8e8bfc7f"
+    },
+    {
+      "repository": "remnawave/node",
+      "path": "docker/rootfs/etc/s6-overlay/scripts/init-env.sh",
+      "url": "https://github.com/remnawave/node/blob/3.4.4/docker/rootfs/etc/s6-overlay/scripts/init-env.sh",
+      "git_blob_sha": "f369ea690ccde162717ccdcfcea0acaa94bebe47"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "package.json",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/package.json",
+      "git_blob_sha": "0d7c3c969a841468ac65a52f1507079e26abc32b"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "docker-compose-prod.yml",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/docker-compose-prod.yml",
+      "git_blob_sha": null
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "src/common/config/app-config/config.schema.ts",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/src/common/config/app-config/config.schema.ts",
+      "git_blob_sha": "cf1901361adb3aef800abcb4e8164811ed793108"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "src/common/middlewares/proxy-check.middleware.ts",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/src/common/middlewares/proxy-check.middleware.ts",
+      "git_blob_sha": "c2f42620aa36308f8f10b4985cff47256177232b"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "libs/contract/commands/users/create-user.command.ts",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/libs/contract/commands/users/create-user.command.ts",
+      "git_blob_sha": "5b9b072ba684c1ccb899aa645babb9dea1f773dc"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "libs/contract/commands/users/update-user.command.ts",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/libs/contract/commands/users/update-user.command.ts",
+      "git_blob_sha": "567e7a972b5cd09764319d3638cf53e74945d300"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "libs/contract/models/users.schema.ts",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/libs/contract/models/users.schema.ts",
+      "git_blob_sha": "55969399568cd3a90f42fe9f388b58a7901203be"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "src/modules/users/users.service.ts",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/src/modules/users/users.service.ts",
+      "git_blob_sha": "778f3e30761b8578dee4906df96ca02dbeeac62a"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "prisma/seed/config.seed.ts",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/prisma/seed/config.seed.ts",
+      "git_blob_sha": "3de2b278e1b2628396fe1786ae8cfccc34fe732b"
+    },
+    {
+      "repository": "remnawave/backend",
+      "path": "libs/contract/commands/keygen/get-node-secret-key.command.ts",
+      "url": "https://github.com/remnawave/backend/blob/3.4.8/libs/contract/commands/keygen/get-node-secret-key.command.ts",
+      "git_blob_sha": "201149fc67e6d7a78c961efc9b88eeb10eab9657"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "policy_version": "shadow-v1",
+  "mode": "shadow",
+  "allowed_auto_risk_classes": [
+    "R0"
+  ],
+  "require_runbook_status": "approved",
+  "require_license_checked": true,
+  "require_model_eval_passed": true,
+  "expected_model": "drex-v2.0",
+  "model_probability_threshold_unvalidated": 0.95,
+  "max_event_age_seconds": 90,
+  "max_future_skew_seconds": 15,
+  "node_mutation_limit": 1,
+  "max_mutating_nodes_per_tariff": 1,
+  "cooldown_seconds": 600,
+  "max_failed_repairs_per_node_hour": 2,
+  "verification_window_seconds": 180,
+  "minimum_successful_tunnel_probes": 3,
+  "require_local_watchdog": true,
+  "require_current_base_hash": true,
+  "max_model_calls_per_incident": 3,
+  "max_model_retries_per_call": 1,
+  "model_total_budget_seconds": 45,
+  "daily_model_spend_limit_usd_unapproved": 1.0,
+  "automatic_model_based_mutation_enabled": false,
+  "authorization_lease_seconds": 900,
+  "authorization_refresh_seconds": 60,
+  "node_scheduler_failure_close_seconds": 30,
+  "require_availability_group_leases": true,
+  "require_restore_epoch_reconciliation": true
+}

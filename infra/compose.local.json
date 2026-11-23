@@ -1,0 +1,42 @@
+{
+  "services": {
+    "db": {
+      "image": "pgvector/pgvector:0.8.7-pg17-bookworm",
+      "environment": {
+        "POSTGRES_USER": "vpnplus_dev",
+        "POSTGRES_PASSWORD": "local-development-only",
+        "POSTGRES_DB": "vpnplus_dev"
+      },
+      "ports": ["127.0.0.1:15432:5432"],
+      "volumes": ["pgdata:/var/lib/postgresql/data"],
+      "healthcheck": {
+        "test": ["CMD-SHELL", "pg_isready -U vpnplus_dev -d vpnplus_dev"],
+        "interval": "3s",
+        "timeout": "3s",
+        "retries": 20,
+        "start_period": "5s"
+      },
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "local-synthetic-data-only"
+      }
+    },
+    "schema-check": {
+      "image": "pgvector/pgvector:0.8.7-pg17-bookworm",
+      "profiles": ["checks"],
+      "environment": {
+        "POSTGRES_USER": "vpnplus_test",
+        "POSTGRES_PASSWORD": "local-development-only",
+        "POSTGRES_DB": "vpnplus_schema_check"
+      },
+      "tmpfs": ["/var/lib/postgresql/data"],
+      "restart": "no",
+      "labels": {
+        "vpnplus.scope": "disposable-schema-check"
+      }
+    }
+  },
+  "volumes": {
+    "pgdata": {}
+  }
+}

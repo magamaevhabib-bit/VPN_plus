@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "deployment_mode": "local_first",
+  "vps_provisioned": false,
+  "owner_confirmed_on": "2026-11-03",
+  "target_regions": [],
+  "target_operators": [],
+  "expected_concurrent_connections": null,
+  "monthly_budget": null,
+  "nodes": [
+    {"id": "control-1", "role": "control", "hostname": null, "provider": null, "failure_domain": null, "provisioned": false},
+    {"id": "vpn-1", "role": "vpn", "hostname": null, "provider": null, "failure_domain": null, "provisioned": false},
+    {"id": "vpn-2", "role": "vpn", "hostname": null, "provider": null, "failure_domain": null, "provisioned": false},
+    {"id": "plus-1", "role": "vpn_plus", "hostname": null, "provider": null, "failure_domain": null, "provisioned": false},
+    {"id": "plus-2", "role": "vpn_plus", "hostname": null, "provider": null, "failure_domain": null, "provisioned": false}
+  ],
+  "plus_routes": [
+    {"id": "route-1", "hops": [], "tested_networks": [], "evidence": []},
+    {"id": "route-2", "hops": [], "tested_networks": [], "evidence": []}
+  ],
+  "external_probe": {"provider": null, "failure_domain": null, "provisioned": false},
+  "backup": {"provider": null, "separate_failure_domain": null, "restore_tested": false},
+  "credentials": "Use protected deployment configuration later; never store keys in this inventory."
+}

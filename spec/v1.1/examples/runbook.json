@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "RB-01",
+  "version": 1,
+  "title": "Демонстрация: запуск известного сервиса",
+  "status": "draft",
+  "risk_class": "R1",
+  "operation": "restart_known_service",
+  "parameters": {
+    "service_registry_id": "vpn-core-demo"
+  },
+  "source_urls": [
+    "https://github.com/XTLS/Xray-core"
+  ],
+  "license_status": "unknown",
+  "compatible_core": [
+    "PIN_EXACT_VERSION_BEFORE_TESTING"
+  ],
+  "prechecks": [
+    "independent_management_reachable",
+    "known_config_native_validation",
+    "reserve_tunnel_healthy"
+  ],
+  "postchecks": [
+    "process_healthy",
+    "synthetic_tunnel_https_healthy"
+  ],
+  "rollback": "Вернуть исходное состояние процесса и прежний шаблон локальным handler; не откатывать права. Не проверено.",
+  "tested_at": null,
+  "valid_until": null,
+  "evidence_refs": [],
+  "content_sha256": "1d6ea86fdf29169588788fa0f917b0508ffe0a7003dad713973405b9a38e689a",
+  "compatibility": {
+    "core_versions": [
+      "PIN_BEFORE_TEST"
+    ],
+    "client_platforms": [
+      "node_local"
+    ],
+    "client_versions": [
+      "not_applicable_node_local"
+    ],
+    "network_scopes": [
+      "node_local_only"
+    ],
+    "scope_basis": "node_local_only"
+  },
+  "provenance": {
+    "source_id": "xray",
+    "pinned_commit": null,
+    "source_sha256": null,
+    "reviewer_id": null
+  },
+  "rollback_handler": {
+    "registry_id": "restore-service-state-demo",
+    "artifact_sha256": null,
+    "checkpoint_scope": [
+      "template",
+      "process_state"
+    ]
+  }
+}
